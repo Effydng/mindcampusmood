@@ -2,6 +2,7 @@ from flask import Flask, jsonify
 
 from config import Config
 from .models import db
+from . import identity_models
 
 
 def create_app(config_object=Config):
@@ -12,10 +13,12 @@ def create_app(config_object=Config):
     from .community import bp as community_bp
     from .library import bp as library_bp
     from .moderation import bp as moderation_bp
+    from .identity_routes import bp as identity_bp
 
     app.register_blueprint(community_bp, url_prefix="/api")
     app.register_blueprint(library_bp, url_prefix="/api")
     app.register_blueprint(moderation_bp, url_prefix="/api")
+    app.register_blueprint(identity_bp, url_prefix="/api")
 
     @app.errorhandler(404)
     def not_found(_e):
