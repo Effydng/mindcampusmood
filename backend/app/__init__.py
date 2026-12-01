@@ -17,6 +17,13 @@ def create_app(config_object=Config):
     app.register_blueprint(library_bp, url_prefix="/api")
     app.register_blueprint(moderation_bp, url_prefix="/api")
 
+    @app.after_request
+    def allow_app_to_call(resp):
+        resp.headers["Access-Control-Allow-Origin"] = "*"
+        resp.headers["Access-Control-Allow-Headers"] = "Content-Type, X-Anon-Token, X-Role"
+        resp.headers["Access-Control-Allow-Methods"] = "GET, POST, DELETE, OPTIONS"
+        return resp
+
     @app.errorhandler(404)
     def not_found(_e):
         return jsonify(error="not found"), 404
