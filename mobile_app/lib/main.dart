@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'screens/home_screen.dart';
+import 'screens/mood_counseling_screen.dart';
 import 'theme.dart';
 
 void main() => runApp(const MindCampusApp());
 
-/// The root of the app. Sets the look and shows the home screen.
 class MindCampusApp extends StatelessWidget {
   const MindCampusApp({super.key});
 
@@ -15,7 +14,7 @@ class MindCampusApp extends StatelessWidget {
       title: 'MindCampus',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
-      home: const HomeScreen(),
+      home: const MoodCounselingScreen(),
     );
   }
 }

@@ -220,3 +220,18 @@ __marimo__/
 .streamlit/secrets.toml
 desktop.ini
 *.db
+# IDE
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+
+# Flutter / Dart
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
