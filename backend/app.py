@@ -28,9 +28,10 @@ def api_response(code=200, message="success", data=None):
 
 def evaluate_low_mood_referral(logs_asc):
     """
-    持续低落情绪判定逻辑（情绪分 <= 2 视为低落）：
-    - 至少有 3 条记录才做趋势判断，避免单次情绪波动误导
-    - 连续 >= 3 天低落，或近 7 天内累计 >= 4 天低落，则触发预约引导
+    Evaluate sustained low mood (mood_score <= 2):
+    - Require at least 3 logs before evaluating trend to avoid single-log noise.
+    - Trigger counseling referral if consecutive low-mood logs >= 3
+      or total low-mood logs in the window >= 4.
     """
     if len(logs_asc) < 3:
         return {
@@ -38,7 +39,7 @@ def evaluate_low_mood_referral(logs_asc):
             "reason": "insufficient_logs",
             "low_days_count": 0,
             "max_consecutive_low_days": 0,
-            "summary": "记录较少，继续保持每日情绪打卡以查看趋势。",
+            "summary": "Not enough mood logs yet to evaluate a trend. Keep checking in daily.",
         }
 
     low_days_count = 0
@@ -64,7 +65,10 @@ def evaluate_low_mood_referral(logs_asc):
         "low_days_count": low_days_count,
         "max_consecutive_low_days": max_consecutive_low,
         "average_score": avg_score,
-        "summary": f"近{len(logs_asc)}条记录平均情绪 {avg_score}/5，低落记录 {low_days_count} 次，最长连续低落 {max_consecutive_low} 次。",
+        "summary": (
+            f"Last {len(logs_asc)} logs: avg mood {avg_score}/5, "
+            f"low mood count {low_days_count}, max low streak {max_consecutive_low}."
+        ),
     }
 
 

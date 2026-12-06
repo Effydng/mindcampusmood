@@ -143,10 +143,10 @@ class _MoodCounselingScreenState extends State<MoodCounselingScreen> {
     ]);
   }
 
-  Future<void> _fetchMoodTrend() async {
+Future<void> _fetchMoodTrend() async {
     try {
       final res = await http.get(
-        Uri.parse('$_kApiBase/mood/trend?days=7'),
+        Uri.parse('$_kApiBase/mood/trend?anon_token=$_anonToken&days=7'),
         headers: _headers,
       );
       if (res.statusCode == 200) {
@@ -201,7 +201,7 @@ class _MoodCounselingScreenState extends State<MoodCounselingScreen> {
   Future<void> _fetchAppointments() async {
     try {
       final res = await http.get(
-        Uri.parse('$_kApiBase/counseling/appointments'),
+      Uri.parse('$_kApiBase/counseling/appointments?anon_token=$_anonToken'),
         headers: _headers,
       );
       if (res.statusCode == 200) {
